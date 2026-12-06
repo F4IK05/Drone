@@ -1,0 +1,7 @@
+DATASET_OK
+Model: flight-v3
+Scenarios: 1200
+States: 5062
+Rollouts: 20248
+Labels: continue=3756, slow=117, return=231, land=958
+Splits: train=3604, validation=987, test=471

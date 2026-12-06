@@ -1,0 +1,5 @@
+weather_seed=20261209
+sampling_rng=157139+scenario_id*7919
+wind: even IDs U(8,20); battery U(5,100); speed U(4,12); routes=id%3
+policy=ml_guard_v1; immediate low-energy or projected building-strip descent corridor intervention; no future-weather input
+Guard parameters frozen before this run. Pure ML and rules retained unchanged.

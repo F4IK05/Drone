@@ -1,0 +1,15 @@
+generator=counterfactual-v3
+seed=20261205
+sampling_rng=System.Random(95131+scenario_id*7919)
+weather=ExperimentBatch.Scenario; even scenario IDs replace wind speed with U(8,20)
+speed_limit=U(4,12) after initial battery draw
+model=flight-v3
+sampling=unassisted outbound at 0,5,10,15,20,25,30 seconds until terminal or landing
+initial_battery=U(5,100); energy=100-battery
+route_id=scenario_id%3
+split=SHA256 UTF8 split-v3:<scenario_id> first byte: <179 train, <230 validation, otherwise test; independent of weather strata; all states and actions grouped
+action=one committed intervention, no later rule assistance
+reward=arrived 100, returned 35, precautionary_landing 15, off_target_landing -30, all other outcomes -100
+utility=reward - 0.2*additional_energy - 0.05*remaining_seconds
+ties=first action in continue,slow,return,land; inspect utility_margin
+limitations=synthetic uncalibrated physics; offline oracle knows future weather; labels depend on chosen reward; partial observations may be ambiguous; no evidence of real-world safety

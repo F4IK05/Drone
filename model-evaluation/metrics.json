@@ -1,0 +1,313 @@
+{
+  "dataset": "../dataset",
+  "dataset_sha256": "79edb4fdb098ee6c6f55012e928ffd545d78c009299ba2caa50f4ef7e27e2094",
+  "python": "3.13.2",
+  "sklearn": "1.9.1",
+  "features": [
+    "time",
+    "x",
+    "y",
+    "z",
+    "vx",
+    "vy",
+    "vz",
+    "battery",
+    "wind_x",
+    "wind_z",
+    "rain",
+    "visibility",
+    "deviation",
+    "target_dx",
+    "target_dz",
+    "speed_limit",
+    "pitch",
+    "roll",
+    "heading",
+    "waypoint"
+  ],
+  "actions": [
+    "continue",
+    "slow",
+    "return",
+    "land"
+  ],
+  "selection": [
+    {
+      "name": "tree_depth_5",
+      "validation_macro_f1": 0.38084436794118903
+    },
+    {
+      "name": "forest_depth_5",
+      "validation_macro_f1": 0.5027862166575445
+    },
+    {
+      "name": "tree_depth_9",
+      "validation_macro_f1": 0.41681691221517037
+    },
+    {
+      "name": "forest_depth_9",
+      "validation_macro_f1": 0.5469541036654086
+    },
+    {
+      "name": "tree_depth_14",
+      "validation_macro_f1": 0.46090990494824474
+    },
+    {
+      "name": "forest_depth_14",
+      "validation_macro_f1": 0.527980678520522
+    }
+  ],
+  "selected": "forest_depth_9",
+  "split_counts": {
+    "train": 3604,
+    "validation": 987,
+    "test": 471
+  },
+  "scenario_counts": {
+    "train": 857,
+    "validation": 232,
+    "test": 111
+  },
+  "class_counts": {
+    "train": {
+      "continue": 2725,
+      "slow": 69,
+      "return": 145,
+      "land": 665
+    },
+    "validation": {
+      "continue": 726,
+      "slow": 39,
+      "return": 49,
+      "land": 173
+    },
+    "test": {
+      "continue": 305,
+      "slow": 9,
+      "return": 37,
+      "land": 120
+    }
+  },
+  "test": {
+    "accuracy": 0.7537154989384289,
+    "macro_f1": 0.5655652753360176,
+    "mean_utility_regret": 18.78094628428875,
+    "failed_rollout_fraction": 0.12951167728237792,
+    "confusion_matrix": [
+      [
+        257,
+        5,
+        24,
+        19
+      ],
+      [
+        3,
+        4,
+        0,
+        2
+      ],
+      [
+        19,
+        0,
+        12,
+        6
+      ],
+      [
+        32,
+        2,
+        4,
+        82
+      ]
+    ],
+    "per_class": {
+      "continue": {
+        "precision": 0.8263665594855305,
+        "recall": 0.8426229508196721,
+        "f1-score": 0.8344155844155844,
+        "support": 305.0
+      },
+      "slow": {
+        "precision": 0.36363636363636365,
+        "recall": 0.4444444444444444,
+        "f1-score": 0.4,
+        "support": 9.0
+      },
+      "return": {
+        "precision": 0.3,
+        "recall": 0.32432432432432434,
+        "f1-score": 0.3116883116883117,
+        "support": 37.0
+      },
+      "land": {
+        "precision": 0.7522935779816514,
+        "recall": 0.6833333333333333,
+        "f1-score": 0.7161572052401747,
+        "support": 120.0
+      },
+      "accuracy": 0.7537154989384289,
+      "macro avg": {
+        "precision": 0.5605741252758865,
+        "recall": 0.5736812632304435,
+        "f1-score": 0.5655652753360176,
+        "support": 471.0
+      },
+      "weighted avg": {
+        "precision": 0.7573030939991767,
+        "recall": 0.7537154989384289,
+        "f1-score": 0.7549216250701523,
+        "support": 471.0
+      }
+    }
+  },
+  "majority_baseline": {
+    "accuracy": 0.6475583864118896,
+    "macro_f1": 0.19652061855670103,
+    "mean_utility_regret": 33.69356564288747,
+    "failed_rollout_fraction": 0.2951167728237792,
+    "confusion_matrix": [
+      [
+        305,
+        0,
+        0,
+        0
+      ],
+      [
+        9,
+        0,
+        0,
+        0
+      ],
+      [
+        37,
+        0,
+        0,
+        0
+      ],
+      [
+        120,
+        0,
+        0,
+        0
+      ]
+    ],
+    "per_class": {
+      "continue": {
+        "precision": 0.6475583864118896,
+        "recall": 1.0,
+        "f1-score": 0.7860824742268041,
+        "support": 305.0
+      },
+      "slow": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 9.0
+      },
+      "return": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 37.0
+      },
+      "land": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 120.0
+      },
+      "accuracy": 0.6475583864118896,
+      "macro avg": {
+        "precision": 0.1618895966029724,
+        "recall": 0.25,
+        "f1-score": 0.19652061855670103,
+        "support": 471.0
+      },
+      "weighted avg": {
+        "precision": 0.4193318638123701,
+        "recall": 0.6475583864118896,
+        "f1-score": 0.509034298596975,
+        "support": 471.0
+      }
+    }
+  },
+  "limitations": [
+    "Synthetic uncalibrated simulator only.",
+    "Fixed single-intervention rollout labels, not closed-loop policy evaluation.",
+    "Future weather is known to the offline labeler but not the learned model.",
+    "Scenario-grouped holdout from the same sampling distribution; not external validation.",
+    "Utility depends on chosen reward weights.",
+    "Rules baseline applies the instantaneous recommendation once; it does not reproduce the existing delayed closed-loop assistant."
+  ],
+  "instantaneous_rules_baseline": {
+    "accuracy": 0.5138004246284501,
+    "macro_f1": 0.35375537912657695,
+    "mean_utility_regret": 29.06136859830148,
+    "failed_rollout_fraction": 0.11252653927813164,
+    "confusion_matrix": [
+      [
+        153,
+        27,
+        90,
+        35
+      ],
+      [
+        0,
+        1,
+        6,
+        2
+      ],
+      [
+        5,
+        0,
+        9,
+        23
+      ],
+      [
+        9,
+        1,
+        31,
+        79
+      ]
+    ],
+    "per_class": {
+      "continue": {
+        "precision": 0.9161676646706587,
+        "recall": 0.5016393442622951,
+        "f1-score": 0.6483050847457628,
+        "support": 305.0
+      },
+      "slow": {
+        "precision": 0.034482758620689655,
+        "recall": 0.1111111111111111,
+        "f1-score": 0.05263157894736842,
+        "support": 9.0
+      },
+      "return": {
+        "precision": 0.0661764705882353,
+        "recall": 0.24324324324324326,
+        "f1-score": 0.10404624277456648,
+        "support": 37.0
+      },
+      "land": {
+        "precision": 0.5683453237410072,
+        "recall": 0.6583333333333333,
+        "f1-score": 0.61003861003861,
+        "support": 120.0
+      },
+      "accuracy": 0.5138004246284501,
+      "macro avg": {
+        "precision": 0.3962930544051477,
+        "recall": 0.3785817579874957,
+        "f1-score": 0.35375537912657695,
+        "support": 471.0
+      },
+      "weighted avg": {
+        "precision": 0.7439308934454835,
+        "recall": 0.5138004246284501,
+        "f1-score": 0.5844184272723485,
+        "support": 471.0
+      }
+    }
+  },
+  "export_parity": "passed on all dataset rows"
+}
